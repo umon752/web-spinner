@@ -1,0 +1,42 @@
+@keyframes spinner-rotate 
+  0% 
+    transform: rotate(0deg)
+  100%
+    transform: rotate(360deg)
+
+.web-spinner
+  // 滿版顯示 (有遮罩背景)
+  &--full
+    position: fixed
+    top: 0
+    left: 0
+    right: 0
+    bottom: 0
+    display: flex
+    justify-content: center
+    align-items: center
+    background-color: rgba(black, .5) // 同 bootstrap5 modal-backdrop
+
+    .web-spinner__border 
+      border-color: white
+      border-right-color: transparent
+
+  &__border
+    width: 32px
+    height: 32px
+    border-radius: 50%
+    border: 4px solid black
+    border-right-color: transparent
+    animation: spinner-rotate 750ms linear infinite
+
+    & > * 
+      clip: rect(1px, 1px, 1px, 1px)
+      clip-path: inset(50%)
+      height: 0 
+      width: 0
+      overflow: hidden
+      position: absolute
+      &:focus 
+        width: auto
+        height: auto
+        visibility: visible

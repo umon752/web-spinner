@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Spinner Component</title>
+  <link rel="stylesheet" href="./assets/css/web-spinner.css">
+</head>
+
+<body>
+  <!-- 滿版顯示 (有遮罩背景) -->
+  <web-spinner>
+    <div class="web-spinner web-spinner--full">
+      <div class="web-spinner__border" role="status">
+        <span class="u-sr-only">Loading...</span>
+      </div>
+    </div>
+  </web-spinner>
+
+  <!-- 一般顯示 -->
+  <web-spinner spinner-show>
+    <div class="web-spinner">
+      <div class="web-spinner__border" role="status">
+        <span class="u-sr-only">Loading...</span>
+      </div>
+    </div>
+  </web-spinner>
+
+  <button type="button" class="btn btn-primary mt-3 js-spinner-toggle">toggle spinner</button>
+
+  <script type="module" nonce="crypto">
+    import './dist/index.js';
+    
+    const toggleBtn = document.querySelector('.js-spinner-toggle');
+    
+    // 監聽自定義事件
+    document.addEventListener('web-spinner:show', (e) => {
+      console.log('web-spinner:show detail:', e.detail);
+    });
+
+    document.addEventListener('web-spinner:hide', (e) => {
+      console.log('web-spinner:hide detail:', e.detail);
+    });
+
+    document.addEventListener('web-spinner:kill', (e) => {
+      console.log('web-spinner:kill detail:', e.detail);
+    });
+    
+    toggleBtn.addEventListener('click', () => {
+      const spinners = document.querySelectorAll('web-spinner');
+      
+      if(spinners[1].hasAttribute('spinner-show')) {
+        spinners[1].hide();
+      } else {
+        spinners[1].show();
+      }
+    });
+  </script>
+</body>
+
+</html>

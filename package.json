@@ -1,0 +1,42 @@
+{
+  "name": "@umon752/web-spinner",
+  "version": "1.0.0",
+  "description": "A customizable web component for loading spinners",
+  "main": "dist/index.js",
+  "module": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "files": [
+    "dist",
+    "css",
+    "sass"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "web-component",
+    "spinner",
+    "loading",
+    "custom-element",
+    "typescript"
+  ],
+  "author": "YI CHIEH <umon752@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/umon752/web-spinner"
+  },
+  "bugs": {
+    "url": "https://github.com/umon752/web-spinner/issues"
+  },
+  "homepage": "https://github.com/umon752/web-spinner#readme",
+  "devDependencies": {
+    "typescript": "^5.3.3"
+  }
+}
